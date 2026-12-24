@@ -2,31 +2,28 @@
 //
 // How it chooses a bid: capacity is the scarce asset (24 units against
 // 30 orders), so early orders are only contested when the margin over
-// cost is rich (ceiling at least 10 points above 3 per unit), bidding
+// cost is rich (ceiling at least 11 points above 3 per unit), bidding
 // one point under the ceiling to beat a ceiling bidder from either
 // seat while keeping almost all of that margin. Cheap early orders
 // are passed, letting the opponent spend capacity on thin margins;
-// from order 20 a thin order is bid at the ceiling itself, so a
+// from order 23 a thin order is bid at the ceiling itself, so a
 // rival who wants it must undercut the ceiling and spend their own
 // capacity for almost no margin, and late packs still get bids.
-// From order 27 the remaining capacity would otherwise strand, so
-// every valid order is taken at one point above cost. Where no valid
+// There is no cheap late fill: stranded capacity costs nothing,
+// while a cheap fill only hands the rival a low price to beat.
+// Where no valid
 // bid exists (ceiling not above cost, or size over capacity left)
 // the answer is pass. The same line always gets the same answer:
 // no randomness, no clock, no state between lines.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const RICH_MARGIN = 10;
-const DETER_FROM_ORDER = 20;
-const FILL_FROM_ORDER = 27;
+const RICH_MARGIN = 11;
+const DETER_FROM_ORDER = 23;
 
 function answer(order: number, size: number, ceiling: number, capacity: number): string {
   const cost = 3 * size;
   if (size > capacity || ceiling <= cost) {
     return "pass";
-  }
-  if (order >= FILL_FROM_ORDER) {
-    return String(cost + 1);
   }
   if (ceiling - cost >= RICH_MARGIN) {
     return String(Math.max(cost + 1, ceiling - 1));
