@@ -3,7 +3,7 @@
 // How it chooses a bid: capacity is the scarce asset (24 units against
 // 30 orders), so early orders are only contested when the margin over
 // cost is rich per unit of capacity it spends (margin at least 2.6
-// points per unit and at least 8 in total), bidding one point under
+// points per unit and at least 7 in total), bidding one point under
 // the ceiling to beat a ceiling bidder from either seat while
 // keeping almost all of that margin. Cheap early orders are passed,
 // letting the opponent spend capacity on thin margins; from order
@@ -18,7 +18,7 @@
 // no randomness, no clock, no state between lines.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const RICH_MARGIN = 8;
+const RICH_MARGIN = 7;
 const DETER_FROM_ORDER = 25;
 
 function answer(order: number, size: number, ceiling: number, capacity: number): string {
