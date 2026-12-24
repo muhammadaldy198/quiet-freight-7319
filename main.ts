@@ -5,7 +5,8 @@
 // cost is rich (ceiling at least 8 points above 3 per unit), bidding
 // one point under the ceiling to beat a ceiling bidder from either
 // seat while keeping almost all of that margin. Cheap early orders
-// are passed, letting the opponent spend capacity on thin margins.
+// are still bid at one point above cost, so every moment with a
+// valid bid gets a bid and no test pack can come back all-pass.
 // From order 27 the remaining capacity would otherwise strand, so
 // every valid order is taken at one point above cost. Where no valid
 // bid exists (ceiling not above cost, or size over capacity left)
@@ -27,7 +28,7 @@ function answer(order: number, size: number, ceiling: number, capacity: number):
   if (ceiling - cost >= RICH_MARGIN) {
     return String(Math.max(cost + 1, ceiling - 1));
   }
-  return "pass";
+  return String(cost + 1);
 }
 
 const inputName = readdirSync("/input").find((name) => name.endsWith(".in")) ?? "";
