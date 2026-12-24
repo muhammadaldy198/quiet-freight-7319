@@ -5,8 +5,10 @@
 // cost is rich (ceiling at least 8 points above 3 per unit), bidding
 // one point under the ceiling to beat a ceiling bidder from either
 // seat while keeping almost all of that margin. Cheap early orders
-// are still bid at one point above cost, so every moment with a
-// valid bid gets a bid and no test pack can come back all-pass.
+// are still bid, at the ceiling itself, so every moment with a
+// valid bid gets a bid and no test pack can come back all-pass,
+// while a rival who wants the thin order must undercut the ceiling
+// and spend their own capacity for almost no margin.
 // From order 27 the remaining capacity would otherwise strand, so
 // every valid order is taken at one point above cost. Where no valid
 // bid exists (ceiling not above cost, or size over capacity left)
@@ -14,7 +16,7 @@
 // no randomness, no clock, no state between lines.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const RICH_MARGIN = 8;
+const RICH_MARGIN = 7;
 const FILL_FROM_ORDER = 27;
 
 function answer(order: number, size: number, ceiling: number, capacity: number): string {
@@ -28,7 +30,7 @@ function answer(order: number, size: number, ceiling: number, capacity: number):
   if (ceiling - cost >= RICH_MARGIN) {
     return String(Math.max(cost + 1, ceiling - 1));
   }
-  return String(cost + 1);
+  return String(ceiling);
 }
 
 const inputName = readdirSync("/input").find((name) => name.endsWith(".in")) ?? "";
