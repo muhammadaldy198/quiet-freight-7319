@@ -21,15 +21,16 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 const RICH_MARGIN = 7;
 const DETER_FROM_ORDER = 25;
 
-function answer(order: number, size: number, ceiling: number, capacity: number): string {
+function answer(order: number, size: number, ceiling: number, capacity: number, seat: number): string {
   const cost = 3 * size;
   if (size > capacity || ceiling <= cost) {
     return "pass";
   }
-  if (ceiling - cost >= RICH_MARGIN && (ceiling - cost) * 5 >= 13 * size) {
+  const perUnit = capacity >= 16 ? 12 : 13;
+  if (ceiling - cost >= RICH_MARGIN && (ceiling - cost) * 5 >= perUnit * size) {
     return String(Math.max(cost + 1, ceiling - 1));
   }
-  if (order >= DETER_FROM_ORDER) {
+  if (order >= (seat === 1 ? DETER_FROM_ORDER : DETER_FROM_ORDER + 2)) {
     return String(ceiling);
   }
   return "pass";
@@ -42,6 +43,6 @@ const count = Number(lines[0]);
 const answers: string[] = [];
 for (let i = 0; i < count; i++) {
   const parts = lines[i + 1].split(" ").map(Number);
-  answers.push(answer(parts[0], parts[1], parts[2], parts[3]));
+  answers.push(answer(parts[0], parts[1], parts[2], parts[3], parts[4]));
 }
 writeFileSync("/output/" + id + ".out", answers.join("\n") + "\n");
